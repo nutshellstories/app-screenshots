@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nutshell Stories – App Store Screenshots</title>
+<link rel="stylesheet" href="fonts.css">
+
+<!-- ══════════════════════════════════════════════════
+     EXPORT-ANLEITUNG
+     ─────────────────────────────────────────────────
+     1. Diese Datei mit einem lokalen Server öffnen:
+        python3 -m http.server 8080  →  http://localhost:8080/app-store-screenshots.html
+     2. In Chrome: Rechtsklick auf eine Slide → "Untersuchen"
+     3. Im Elements-Panel die .slide-Div auswählen
+     4. Rechtsklick → "Capture node screenshot" → speichert 390×844 px PNG
+     5. Mit Bildeditor auf 1290×2796 px hochskalieren (App Store: iPhone 16 Pro Max)
+
+     Slide 1 (Hand-Foto): Foto unter assets/img/hand-phone.png ablegen.
+     Ohne das Foto wird ein Aurora-Hintergrund verwendet (sieht auch gut aus).
+══════════════════════════════════════════════════ -->
+
+<style>
+/* ── Reset ── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+/* ── Brand-Variablen (identisch zur Webseite) ── */
+:root {
+  --bg:     #05060D;
+  --text:   #EEF1FB;
+  --muted:  #9AA3C2;
+  --faint:  #8B93B4;
+  --cyan:   #3FD7EF;
+  --blue:   #4F7BFF;
+  --violet: #8B5CF6;
+  --gold:   #F5C84B;
+  --green:  #34D399;
+  --grad:   linear-gradient(120deg,#3FD7EF 0%,#4F7BFF 48%,#9168F4 100%);
+  --sw: 390px;
+  --sh: 844px;
+}
+
+/* ── Body / Wrapper ── */
+body {
+  background: #080910;
+  font-family: 'General Sans', system-ui, -apple-system, sans-serif;
+  color: var(--text);
+}
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  padding: 48px 24px 80px;
+}
+
+/* ── Slide-Basis ── */
+.slide {
+  width: var(--sw);
+  height: var(--sh);
+  background: var(--bg);
+  border-radius: 36px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.07),
+    0 32px 80px rgba(0,0,0,.75);
+}
+
+/* z-ordering */
+.slide > * { position: relative; z-index: 2; }
+.blob       { z-index: 0 !important; position: absolute; border-radius: 50%; filter: blur(75px); pointer-events: none; }
+
+/* ── Gradient-Text ── */
+.gt {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* ── Phone-Frame
+     Alle Screenshots enthalten bereits den iPhone-Rahmen (489×1000 Mockup).
+     Kein CSS-Border, kein Dynamic-Island-Pseudo-Element → kein Doppelrahmen.
+     drop-shadow folgt der Transparenz des PNGs. ── */
+.pf {
+  position: relative;
+  flex-shrink: 0;
+}
+/* Kein ::before (Dynamic Island) – bereits im Bild */
+.pf::before { display: none; }
+/* Kein ::after (Home Indicator) – bereits im Bild */
+.pf::after {
+  /* placeholder so old rules don't bleed */
+  display: none;
+  z-index: 10;
+}
+.pf img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 20px 44px rgba(0,0,0,.58)) drop-shadow(0 0 36px rgba(79,123,255,.18));
+}
+
+/* ── Section-Label ── */
+.label {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+/* ── Checkmark-Liste ── */
+.check-list { display: flex; flex-direction: column; gap: 9px; }
+.check-list li {
+  display: flex; align-items: center; gap: 9px;
+  font-size: 13px; font-weight: 500; color: var(--text);
+  list-style: none;
+}
+.check-list li span.icon {
+  width: 20px; height: 20px; border-radius: 50%;
+  background: var(--grad);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; flex-shrink: 0; color: #fff;
+}
+
+/* ── Kategorie-Pill ── */
+.pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 11px;
+  border-radius: 100px;
+  font-size: 11px; font-weight: 500;
+  white-space: nowrap;
+  border: 1px solid;
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 1 – HERO (Hand-Foto)
+══════════════════════════════════════════════ -->
+<div class="slide" id="s1">
+
+  <!-- Aurora-Fallback (sichtbar wenn kein Foto vorhanden) -->
+  <div class="blob" style="width:440px;height:440px;background:#3FD7EF;opacity:.2;top:-160px;left:-140px;"></div>
+  <div class="blob" style="width:380px;height:380px;background:#8B5CF6;opacity:.22;bottom:-120px;right:-100px;"></div>
+  <div class="blob" style="width:260px;height:260px;background:#4F7BFF;opacity:.18;top:280px;left:-80px;"></div>
+
+  <!-- Fallback: story-day Mockup als zentriertes Visual (verschwindet wenn Hand-Foto geladen) -->
+  <div id="s1-fallback" style="position:absolute;top:68px;left:0;right:0;display:flex;justify-content:center;z-index:1;">
+    <img src="assets/img/story-day.png" alt=""
+         style="width:52%;height:auto;max-height:56%;object-fit:contain;
+                filter:drop-shadow(0 20px 48px rgba(0,0,0,.65)) drop-shadow(0 0 36px rgba(79,123,255,.22));">
+  </div>
+
+  <!-- Hand-Foto: weiße Kanten per Maske weich ausblenden -->
+  <div id="s1-hand" style="position:absolute;inset:0;z-index:2;display:flex;align-items:flex-start;justify-content:center;padding-top:44px;opacity:0;transition:opacity .3s;">
+    <img src="assets/img/hand-phone.png" alt=""
+         style="width:100%;height:auto;max-height:80%;object-fit:contain;
+                -webkit-mask-image:radial-gradient(ellipse 88% 88% at 52% 42%, black 28%, rgba(0,0,0,.8) 50%, transparent 72%);
+                mask-image:radial-gradient(ellipse 88% 88% at 52% 42%, black 28%, rgba(0,0,0,.8) 50%, transparent 72%);
+                filter:drop-shadow(0 24px 48px rgba(0,0,0,.5));"
+         onload="document.getElementById('s1-hand').style.opacity='1';document.getElementById('s1-fallback').style.opacity='0';"
+         onerror="document.getElementById('s1-hand').style.display='none'">
+  </div>
+  <!-- Gradient-Overlay für Textlesbarkeit unten -->
+  <div style="position:absolute;bottom:0;left:0;right:0;height:60%;z-index:3;background:linear-gradient(to bottom,transparent 0%,rgba(5,6,13,.82) 36%,#05060D 68%);pointer-events:none;"></div>
+
+  <!-- Logo-Zeile -->
+  <div style="display:flex;align-items:center;gap:10px;padding:54px 26px 0;z-index:3;position:relative;">
+    <img src="assets/img/logo.png" alt="" style="width:34px;height:34px;border-radius:9px;">
+    <span style="font-family:'Clash Display',sans-serif;font-weight:700;font-size:15px;color:var(--text);">Nutshell Stories</span>
+  </div>
+
+  <!-- Unterer Text-Block -->
+  <div style="position:absolute;bottom:0;left:0;right:0;padding:28px 26px 48px;z-index:3;">
+    <div class="label" style="margin-bottom:11px;">★ &nbsp;Allgemeinwissen-App</div>
+    <h1 style="font-family:'Clash Display',sans-serif;font-weight:700;font-size:42px;line-height:1.08;letter-spacing:-.5px;color:var(--text);">
+      Werde der<br><span class="gt">Klügste</span><br>im Raum.
+    </h1>
+    <p style="font-size:15px;color:var(--muted);margin-top:14px;line-height:1.55;max-width:300px;">
+      Täglich neues Wissen aus 25&nbsp;Kategorien — kuratiert, spannend, unvergesslich.
+    </p>
+    <!-- App Store Badge -->
+    <div style="margin-top:22px;">
+      <img src="assets/img/app-store-badge.png" alt="Im App Store laden" style="height:44px;opacity:.9;">
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 2 – FAKT DES TAGES
+══════════════════════════════════════════════ -->
+<div class="slide" id="s2">
+  <div class="blob" style="width:320px;height:320px;background:#3FD7EF;opacity:.16;top:-90px;right:-90px;"></div>
+  <div class="blob" style="width:240px;height:240px;background:#4F7BFF;opacity:.2;bottom:-60px;left:-60px;"></div>
+
+  <!-- Text oben -->
+  <div style="padding:54px 26px 0;">
+    <div class="label" style="margin-bottom:14px;">Stories</div>
+    <h2 style="font-family:'Clash Display',sans-serif;font-weight:700;font-size:36px;line-height:1.1;letter-spacing:-.4px;color:var(--text);">
+      Heute gelesen.<br><span class="gt">Morgen gewusst.</span>
+    </h2>
+    <p style="font-size:14px;color:var(--muted);margin-top:13px;line-height:1.58;max-width:310px;">
+      Der Fakt des Tages liefert dir täglich komprimiertes Wissen aus Wissenschaft, Geschichte, Kultur und mehr.
+    </p>
+
+    <ul class="check-list" style="margin-top:20px;">
+      <li><span class="icon">✓</span>Täglich ein neuer Fakt des Tages</li>
+      <li><span class="icon">✓</span>Tiefgehende 5-Minuten-Stories</li>
+      <li><span class="icon">✓</span>Speichern &amp; Push-Benachrichtigungen</li>
+    </ul>
+  </div>
+
+  <!-- Telefon-Mockup unten -->
+  <div style="display:flex;justify-content:center;padding:22px 0 0;flex:1;align-items:flex-end;overflow:hidden;">
+    <div class="pf" style="width:222px;height:480px;margin-bottom:-20px;">
+      <img src="assets/img/story-day.png" alt="Fakt des Tages">
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 3 – FÜR DICH / PERSONALISIERT
+══════════════════════════════════════════════ -->
+<div class="slide" id="s3">
+  <div class="blob" style="width:380px;height:380px;background:#8B5CF6;opacity:.2;top:-120px;left:-120px;"></div>
+  <div class="blob" style="width:260px;height:260px;background:#3FD7EF;opacity:.14;bottom:-80px;right:-70px;"></div>
+
+  <!-- Zwei Telefone oben (überlappend) -->
+  <div style="position:relative;height:460px;overflow:hidden;">
+    <!-- Hinteres Telefon (Kategorien) -->
+    <div class="pf" style="width:178px;height:385px;position:absolute;left:22px;top:48px;transform:rotate(-6deg);opacity:.72;z-index:1;">
+      <img src="assets/img/story-categories.png" alt="Kategorien">
+    </div>
+    <!-- Vorderes Telefon (Für dich) -->
+    <div class="pf" style="width:200px;height:432px;position:absolute;right:18px;top:30px;transform:rotate(3deg);z-index:2;">
+      <img src="assets/img/story-foryou.png" alt="Für dich Feed">
+    </div>
+  </div>
+
+  <!-- Text unten -->
+  <div style="padding:0 26px 44px;margin-top:-14px;">
+    <div class="label" style="margin-bottom:10px;">Personalisiert</div>
+    <h2 style="font-family:'Clash Display',sans-serif;font-weight:700;font-size:32px;line-height:1.1;letter-spacing:-.3px;color:var(--text);">
+      <span class="gt">Dein Feed.</span><br>Deine Themen.
+    </h2>
+    <p style="font-size:13.5px;color:var(--muted);margin-top:10px;line-height:1.58;">
+      25 Kategorien, personalisierte Empfehlungen. Kein spannender Fakt geht verloren.
+    </p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 4 – 25 KATEGORIEN
+══════════════════════════════════════════════ -->
+<div class="slide" id="s4" style="padding:54px 20px 32px;">
+  <div class="blob" style="width:300px;height:300px;background:#4F7BFF;opacity:.2;top:-90px;right:-70px;"></div>
+  <div class="blob" style="width:220px;height:220px;background:#8B5CF6;opacity:.16;bottom:-50px;left:-50px;"></div>
+
+  <div class="label" style="margin-bottom:12px;">Entdecken</div>
+  <h2 style="font-family:'Clash Display',sans-serif;font-weight:700;font-size:28px;line-height:1.15;letter-spacing:-.3px;color:var(--text);margin-bottom:6px;">
+    25 Kategorien.<br><span class="gt">Kein Thema fehlt.</span>
+  </h2>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:18px;line-height:1.55;">
+    Von Kosmos bis Chaostheorie – stille deine Neugier auf jedem Gebiet.
+  </p>
+
+  <!-- Kategorie-Pillen -->
+  <div style="display:flex;flex-wrap:wrap;gap:7px;">
+    <span class="pill" style="background:rgba(63,215,239,.12);color:#3FD7EF;border-color:rgba(63,215,239,.28);">🌌 Kosmos</span>
+    <span class="pill" style="background:rgba(63,215,239,.1);color:#6ee7f7;border-color:rgba(63,215,239,.2);">🌍 Geografie</span>
+    <span class="pill" style="background:rgba(52,211,153,.12);color:#34D399;border-color:rgba(52,211,153,.28);">🌿 Umwelt</span>
+    <span class="pill" style="background:rgba(245,200,75,.12);color:#F5C84B;border-color:rgba(245,200,75,.28);">⚡ Physik</span>
+    <span class="pill" style="background:rgba(139,92,246,.15);color:#a78bfa;border-color:rgba(139,92,246,.32);">⚗️ Chemie</span>
+    <span class="pill" style="background:rgba(79,123,255,.15);color:#93c5fd;border-color:rgba(79,123,255,.32);">∑ Mathematik</span>
+    <span class="pill" style="background:rgba(52,211,153,.1);color:#6ee7b7;border-color:rgba(52,211,153,.2);">🧬 Evolution</span>
+    <span class="pill" style="background:rgba(239,68,68,.12);color:#fca5a5;border-color:rgba(239,68,68,.28);">🫀 Humanmedizin</span>
+    <span class="pill" style="background:rgba(52,211,153,.12);color:#34D399;border-color:rgba(52,211,153,.28);">💪 Gesundheit</span>
+    <span class="pill" style="background:rgba(139,92,246,.15);color:#c4b5fd;border-color:rgba(139,92,246,.32);">🧠 Psychologie</span>
+    <span class="pill" style="background:rgba(79,123,255,.13);color:#bae6fd;border-color:rgba(79,123,255,.28);">👁️ Wahrnehmung</span>
+    <span class="pill" style="background:rgba(63,215,239,.1);color:#67e8f9;border-color:rgba(63,215,239,.2);">💭 Philosophie</span>
+    <span class="pill" style="background:rgba(245,200,75,.11);color:#fde68a;border-color:rgba(245,200,75,.24);">⚖️ Ethik und Moral</span>
+    <span class="pill" style="background:rgba(245,200,75,.1);color:#F5C84B;border-color:rgba(245,200,75,.2);">✦ Weltreligion</span>
+    <span class="pill" style="background:rgba(239,68,68,.1);color:#fbcfe8;border-color:rgba(239,68,68,.22);">🏛️ Kunst & Architektur</span>
+    <span class="pill" style="background:rgba(79,123,255,.12);color:#a5b4fc;border-color:rgba(79,123,255,.26);">📚 Literatur</span>
+    <span class="pill" style="background:rgba(139,92,246,.12);color:#d8b4fe;border-color:rgba(139,92,246,.26);">🎵 Musik</span>
+    <span class="pill" style="background:rgba(245,200,75,.12);color:#fcd34d;border-color:rgba(245,200,75,.26);">⌛ Geschichte</span>
+    <span class="pill" style="background:rgba(239,68,68,.12);color:#fca5a5;border-color:rgba(239,68,68,.26);">🏛️ Politik</span>
+    <span class="pill" style="background:rgba(245,200,75,.1);color:#F5C84B;border-color:rgba(245,200,75,.2);">⚖️ Recht und Gesetz</span>
+    <span class="pill" style="background:rgba(52,211,153,.1);color:#6ee7b7;border-color:rgba(52,211,153,.2);">📈 Ökonomie</span>
+    <span class="pill" style="background:rgba(63,215,239,.12);color:#3FD7EF;border-color:rgba(63,215,239,.26);">💻 Technologie</span>
+    <span class="pill" style="background:rgba(79,123,255,.12);color:#93c5fd;border-color:rgba(79,123,255,.26);">📡 Medien</span>
+    <span class="pill" style="background:rgba(239,68,68,.1);color:#fca5a5;border-color:rgba(239,68,68,.2);">🌐 Geopolitik</span>
+    <span class="pill" style="background:rgba(139,92,246,.12);color:#c4b5fd;border-color:rgba(139,92,246,.26);">🎲 Zufall &amp; Chaos</span>
+  </div>
+
+  <!-- Footer-Linie -->
+  <div style="margin-top:auto;padding-top:14px;text-align:center;">
+    <div style="width:100%;height:1px;background:rgba(255,255,255,.07);margin-bottom:12px;"></div>
+    <span style="font-size:11.5px;color:var(--faint);letter-spacing:.06em;">25 Kategorien · täglich neue Stories · kostenlos</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 5 – QUIZDUELL
+══════════════════════════════════════════════ -->
+<div class="slide" id="s5">
+  <div class="blob" style="width:340px;height:340px;background:#4F7BFF;opacity:.22;top:-100px;left:-100px;"></div>
+  <div class="blob" style="width:260px;height:260px;background:#3FD7EF;opacity:.14;bottom:-70px;right:-70px;"></div>
+
+  <!-- Text oben -->
+  <div style="padding:54px 26px 0;">
+    <div class="label" style="margin-bottom:13px;">Play · Quizduell</div>
+    <h2 style="font-family:'Clash Display',sans-serif;font-weight:700;font-size:36px;line-height:1.1;letter-spacing:-.4px;color:var(--text);">
+      <span class="gt">1 gegen 1.</span><br>Wer weiß mehr?
+    </h2>
+    <p style="font-size:14px;color:var(--muted);margin-top:12px;line-height:1.55;max-width:300px;">
+      Tritt gegen echte Gegner an. 6 Runden, Punkte sammeln, Trophäen gewinnen.
+    </p>
+
+    <!-- Stat-Zeile -->
+    <div style="display:flex;gap:28px;margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.07);">
+      <div>
+        <div style="font-family:'Clash Display',sans-serif;font-size:24px;font-weight:700;" class="gt">6</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:1px;">Runden</div>
+      </div>
+      <div>
+        <div style="font-family:'Clash Display',sans-serif;font-size:24px;font-weight:700;" class="gt">∞</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:1px;">Gegner</div>
+      </div>
+      <div>
+        <div style="font-size:22px;">🏆</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:1px;">Trophäen</div>
+      </div>
+      <div>
+        <div style="font-size:22px;">🏅</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:1px;">Ligen</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Zwei Telefone unten -->
+  <div style="position:relative;flex:1;overflow:hidden;">
+    <!-- Linkes Telefon (Frage) -->
+    <div class="pf" style="width:172px;height:372px;position:absolute;left:18px;bottom:-22px;transform:rotate(-4deg);z-index:2;">
+      <img src="assets/img/quiz-question.png" alt="Quiz Frage">
+    </div>
+    <!-- VS-Badge in der Mitte -->
+    <div style="position:absolute;left:50%;bottom:150px;transform:translateX(-50%);z-index:10;
+                width:46px;height:46px;border-radius:50%;
+                background:var(--grad);
+                display:flex;align-items:center;justify-content:center;
+                font-family:'Clash Display',sans-serif;font-size:14px;font-weight:700;color:#fff;
+                box-shadow:0 0 24px rgba(79,123,255,.7),0 4px 12px rgba(0,0,0,.5);">VS</div>
+    <!-- Rechtes Telefon (Ergebnis) -->
+    <div class="pf" style="width:172px;height:372px;position:absolute;right:18px;bottom:-22px;transform:rotate(4deg);z-index:1;opacity:.82;">
+      <img src="assets/img/quiz-result.png" alt="Quiz Ergebnis">
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 6 – SCHÄTZDUELL & LIGEN
+══════════════════════════════════════════════ -->
+<div class="slide" id="s6">
+  <div class="blob" style="width:300px;height:300px;background:#34D399;opacity:.13;top:-80px;right:-80px;"></div>
+  <div class="blob" style="width:320px;height:320px;background:#8B5CF6;opacity:.2;bottom:-90px;left:-90px;"></div>
+
+  <!-- Zwei Telefone oben -->
+  <div style="position:relative;height:440px;overflow:hidden;">
+    <!-- Linkes Telefon (Play Home / Ligen) -->
+    <div class="pf" style="width:178px;height:385px;position:absolute;left:18px;top:42px;transform:rotate(-4deg);z-index:1;opacity:.78;">
+      <img src="assets/img/play-home.png" alt="Play Home">
+    </div>
+    <!-- Rechtes Telefon (Schätzduell) -->
+    <div class="pf" style="width:192px;height:415px;position:absolute;right:16px;top:28px;transform:rotate(3deg);z-index:2;">
+      <img src="assets/img/schaetz.png" alt="Schätzduell">
+    </div>
+  </div>
+
+  <!-- Text unten -->
+  <div style="padding:0 26px 44px;margin-top:-16px;">
+    <div class="label" style="margin-bottom:11px;">Schätzduell · Ligen</div>
+    <h2 style="font-family:'Clash Display',sans-serif;font-weight:700;font-size:32px;line-height:1.1;letter-spacing:-.3px;color:var(--text);">
+      <span class="gt">Schätz dich</span><br>an die Spitze.
+    </h2>
+    <p style="font-size:13.5px;color:var(--muted);margin-top:10px;line-height:1.58;max-width:320px;">
+      Live-Duelle, Bundesland-Rankings und Ligen — wer kommt der richtigen Zahl am nächsten?
+    </p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 7 – LOGO-FINALE
+══════════════════════════════════════════════ -->
+<div class="slide" id="s7" style="align-items:center;justify-content:center;text-align:center;">
+  <!-- Volle Aurora -->
+  <div class="blob" style="width:500px;height:500px;background:#3FD7EF;opacity:.2;top:-160px;left:-160px;"></div>
+  <div class="blob" style="width:440px;height:440px;background:#8B5CF6;opacity:.24;bottom:-120px;right:-120px;"></div>
+  <div class="blob" style="width:360px;height:360px;background:#4F7BFF;opacity:.18;top:220px;right:-100px;"></div>
+
+  <!-- Logo mit Glow -->
+  <div style="position:relative;margin-bottom:30px;">
+    <div style="position:absolute;inset:-30px;border-radius:50%;
+                background:radial-gradient(circle,rgba(79,123,255,.5) 0%,transparent 70%);
+                filter:blur(22px);"></div>
+    <img src="assets/img/logo.png" alt="Nutshell Stories Logo"
+         style="width:100px;height:100px;border-radius:24px;position:relative;
+                box-shadow:0 0 48px rgba(79,123,255,.65),0 16px 48px rgba(0,0,0,.55);">
+  </div>
+
+  <h1 style="font-family:'Clash Display',sans-serif;font-weight:700;font-size:38px;letter-spacing:-.5px;color:var(--text);margin-bottom:12px;">
+    Nutshell Stories
+  </h1>
+
+  <p style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:22px;margin-bottom:8px;" class="gt">
+    Allgemeinwissen. Neu erlebt.
+  </p>
+
+  <p style="font-size:13.5px;color:var(--muted);margin-bottom:46px;max-width:280px;line-height:1.6;">
+    Über 1.000 Stories · 25 Kategorien<br>Quizduell · Schätzduell · Ligen
+  </p>
+
+  <img src="assets/img/app-store-badge.png" alt="Im App Store laden" style="height:50px;opacity:.92;">
+
+  <div style="position:absolute;bottom:30px;left:0;right:0;text-align:center;">
+    <span style="font-size:10.5px;color:rgba(154,163,194,.42);letter-spacing:.1em;text-transform:uppercase;">Jetzt kostenlos herunterladen</span>
+  </div>
+</div>
+
+</div><!-- /page -->
+
+<!-- ══════════════════════════════════════════════
+     Hinweise (werden beim Drucken/Export ausgeblendet)
+══════════════════════════════════════════════ -->
+<div style="text-align:center;padding:0 24px 60px;color:#444;font-size:12.5px;font-family:system-ui;line-height:1.7;">
+  <p style="color:#666;font-weight:600;margin-bottom:6px;">Export-Anleitung (Chrome empfohlen):</p>
+  <p>1. Lokaler Server: <code style="background:#1a1a2e;color:#3FD7EF;padding:2px 6px;border-radius:4px;">python3 -m http.server 8080</code> → <code style="background:#1a1a2e;color:#3FD7EF;padding:2px 6px;border-radius:4px;">localhost:8080/app-store-screenshots.html</code></p>
+  <p>2. DevTools öffnen (F12) → die jeweilige <code>.slide</code>-Div im Elements-Panel auswählen</p>
+  <p>3. Rechtsklick → <strong style="color:#888;">"Capture node screenshot"</strong> → speichert 390×844 px PNG</p>
+  <p>4. Mit Affinity/Photoshop auf <strong style="color:#888;">1290×2796 px</strong> hochskalieren (App Store iPhone 16 Pro Max)</p>
+  <p style="margin-top:10px;color:#555;">Hand-Foto (Slide 1): Speichere dein Foto unter <code style="background:#1a1a2e;color:#F5C84B;padding:2px 6px;border-radius:4px;">assets/img/hand-phone.png</code></p>
+</div>
+
+</body>
+</html>
